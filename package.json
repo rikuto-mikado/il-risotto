@@ -1,0 +1,25 @@
+{
+  "name": "il-risotto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IL RISOTTO — 38 Authentic Italian Classics. Bilingual monochrome A4 handbook and static download site.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "validate": "node scripts/validate.ts",
+    "build": "npm run typecheck && npm run validate && vite build",
+    "pdf": "node scripts/build-pdf.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.2.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.15.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}
