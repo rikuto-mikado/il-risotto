@@ -289,13 +289,14 @@ function regionalIndexPage(lang: Lang, list: Recipe[]): string {
         <div class="colophon-brand" lang="it">IL RISOTTO</div>
         <p>${
           isJa
-            ? '38 Authentic Italian Classics — LA PASTA（Vol. I）と対をなす姉妹巻（Vol. II）。単一のバイリンガル TypeScript データセットから生成され、組版オーバーフローと料理整合性をビルド時に自動検証している。'
-            : '38 Authentic Italian Classics — Companion Volume II to LA PASTA. Generated from a single bilingual TypeScript dataset with automated culinary and print-overflow verification.'
+            ? '38 Authentic Italian Classics — 『LA PASTA』と対をなすイタリア古典リゾットの手引き。北イタリアの米どころと沿岸に伝わる38皿を、共通の基本ループと3種のブロード・3品種の米からの差分でまとめた。'
+            : '38 Authentic Italian Classics — Companion volume to LA PASTA. Thirty-eight traditional risotti from Northern Italy and the coast, written as concise variations on one shared Base Loop, three broths, and three canonical rice varieties.'
         }</p>
       </div>
       <div>
-        <p><strong>${isJa ? '判型・頁数：' : 'Format: '}</strong>A4 Portrait · 24 Pages (12 Duplex Sheets) · 80g Baseline</p>
-        <p><strong>${isJa ? '組版・図版：' : 'Typesetting: '}</strong>EB Garamond · Mincho · 1px Monochrome SVG Line Art</p>
+        <p><strong>${isJa ? '判型・頁数：' : 'Format: '}</strong>${isJa ? 'A4縦 · 24頁（両面12枚）' : 'A4 Portrait · 24 Pages (12 Duplex Sheets)'}</p>
+        <p><strong>${isJa ? '分量基準：' : 'Baseline: '}</strong>${isJa ? '1人前＝生米 80g' : '1 serving = 80g raw rice'}</p>
+        <p><strong>${isJa ? '図版：' : 'Illustrations: '}</strong>${isJa ? 'すべて描き下ろしのモノクロ線画（写真不使用）' : 'Original monochrome line drawings, no photographs'}</p>
       </div>
     </div>
     ${folio(lang, 24)}

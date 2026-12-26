@@ -1,15 +1,12 @@
 /**
- * The publication landing page: IL RISOTTO + two edition downloads.
- * Strictly aligned with LA PASTA (pasta-protocol).
- * Edition metadata (page count, file size) is written by scripts/build-pdf.mjs.
+ * The publication landing page: IL RISOTTO + two edition rows (Preview & Download).
+ * Edition metadata (page count, file size) is read from src/data/editions.json.
  */
 import './styles/landing.css';
 import type { EditionMeta, Lang } from './types.ts';
 import { MODULES } from './data/modules.ts';
 import { RECIPES } from './data/recipes/index.ts';
 import { esc, pad2 } from './render/spec.ts';
-import { rays, waves } from './render/ornament.ts';
-
 import editionsData from './data/editions.json';
 
 const BRAND = 'IL RISOTTO';
@@ -23,15 +20,27 @@ const meta = (lang: Lang) => {
   return ['A4', e ? `${e.pages}p` : null, e && e.bytes > 0 ? size(e.bytes) : null].filter(Boolean).join(' · ');
 };
 
-const arrow = `<svg class="dl-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>`;
+const downIcon = `<svg class="btn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9.5M4 8.5 8 12.5l4-4M3 14h10"/></svg>`;
+const outIcon = `<svg class="btn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`;
 
-const download = (lang: Lang, code: string, label: string, langAttr: string) => `
-  <a class="dl" href="pdf/il-risotto-${lang}.pdf" download="il-risotto-${lang}.pdf" hreflang="${lang}" type="application/pdf">
-    <span class="dl-code">${code}</span>
-    <span class="dl-label" lang="${langAttr}">${label}</span>
-    <span class="dl-meta tnum">${meta(lang)}</span>
-    ${arrow}
-  </a>`;
+const editionRow = (lang: Lang, code: string, label: string, langAttr: string) => `
+  <div class="ed-row">
+    <div class="ed-info">
+      <span class="ed-code tnum">${code}</span>
+      <div class="ed-text">
+        <span class="ed-label" lang="${langAttr}">${label}</span>
+        <span class="ed-meta tnum">${meta(lang)}</span>
+      </div>
+    </div>
+    <div class="ed-actions">
+      <a class="ed-preview" href="book.html?lang=${lang}" hreflang="${lang}">
+        <span>Preview</span>${outIcon}
+      </a>
+      <a class="ed-dl" href="pdf/il-risotto-${lang}.pdf" download="il-risotto-${lang}.pdf" hreflang="${lang}" type="application/pdf">
+        <span>Download PDF</span>${downIcon}
+      </a>
+    </div>
+  </div>`;
 
 const index = MODULES.map(
   (m) => `
@@ -53,28 +62,27 @@ const index = MODULES.map(
 
 document.querySelector('#app')!.innerHTML = `
   <div class="frame" aria-hidden="true"></div>
-  <div class="orn orn-sea pointer-events-none select-none print:hidden" aria-hidden="true">${waves()}</div>
   <div class="page">
     <header class="meta">
-      <span>38 Authentic Italian Classics<i>·</i>A4 Monochrome Handbook</span>
-      <span class="meta-r">JP<i>/</i>EN</span>
+      <span>Vol. II<i>·</i>Companion to <a href="https://github.com/rikuto-mikado/pasta-protocol" target="_blank" rel="noreferrer">LA PASTA</a></span>
+      <span class="meta-r tnum">38 Classics<i>·</i>80g Baseline<i>·</i>A4</span>
     </header>
 
     <main class="hero">
-      <div class="title-wrap">
-        <div class="orn orn-sun pointer-events-none select-none print:hidden" aria-hidden="true">${rays()}</div>
-        <h1 class="title">${BRAND}</h1>
-      </div>
+      <p class="kicker">A4 Monochrome Culinary Handbook</p>
+      <h1 class="title">${BRAND}</h1>
+      <span class="hero-rule" aria-hidden="true"></span>
       <p class="subtitle">${SUBTITLE}</p>
       <p class="subtitle-ja" lang="ja">本場イタリアの古典リゾット38皿 — 基本ループと、その差分で読む</p>
-      <div class="downloads">
-        ${download('ja', 'JP', '日本語版 PDF', 'ja')}
-        ${download('en', 'EN', 'English PDF', 'en')}
-      </div>
+
+      <section class="editions" aria-label="Download editions">
+        ${editionRow('ja', 'JP', '日本語版', 'ja')}
+        ${editionRow('en', 'EN', 'English Edition', 'en')}
+      </section>
     </main>
 
     <footer class="foot">
-      <span>MIT License<i>·</i>Companion to <a href="https://github.com/rikuto-mikado/pasta-protocol" target="_blank" rel="noreferrer">LA PASTA</a></span>
+      <span>Self-drawn 1px line art<i>·</i>No photographs</span>
       <button type="button" class="ix-open" data-open-index>38-Dish Index</button>
     </footer>
   </div>
