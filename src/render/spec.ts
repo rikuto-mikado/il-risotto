@@ -75,6 +75,11 @@ export function renderSpec(r: Recipe, lang: Lang): string {
     })
     .join('');
 
+  const brodoRow =
+    r.brodoMl !== '—'
+      ? `<li class="ing-brodo"><span class="ing-i">${esc(labels.brodoLine)}</span><span class="ing-q tnum">${esc(r.brodoMl)}</span></li>`
+      : '';
+
   return `
   <article class="spec" id="dish-${esc(r.slug)}">
     <header class="spec-head">
@@ -101,7 +106,7 @@ export function renderSpec(r: Recipe, lang: Lang): string {
         <h4 class="spec-h">${esc(labels.ingredients)}</h4>
         <ul>
           <li class="ing-rice"><span class="ing-i" lang="it">${esc(r.rice)}</span><span class="ing-q tnum">${esc(riceQty)}</span></li>
-          <li class="ing-brodo"><span class="ing-i">${esc(labels.brodoLine)}</span><span class="ing-q tnum">${esc(r.brodoMl)}</span></li>
+          ${brodoRow}
           ${ings}
         </ul>
       </section>

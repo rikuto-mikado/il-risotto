@@ -45,7 +45,7 @@ export const M6_DIVERGENT: Recipe[] = [
     name: l('リーゾ・アル・サルト（ミラノ風焼きリゾット）', 'Crispy Pan-Seared Milanese Rice Cake'),
     region: l('ロンバルディア（ミラノ）', 'Lombardy (Milan)'),
     rice: 'Carnaroli',
-    riceQty: l('調理済みミラネーゼ 220g（生米80g相当）', '220g chilled Milanese (~80g raw)'),
+    riceQty: l('80g相当（調理済）', '~80g raw (cooked)'),
     brodo: 'carne',
     brodoMl: '—',
     wine: 'none',

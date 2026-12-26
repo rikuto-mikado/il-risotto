@@ -17,7 +17,11 @@ book.innerHTML = buildBook(lang);
 function report(): void {
   const over: string[] = [];
   book.querySelectorAll<HTMLElement>('.slot').forEach((slot) => {
-    if (slot.scrollHeight > slot.clientHeight + 1) over.push(slot.querySelector('.spec')?.id ?? '?');
+    const id = slot.querySelector('.spec')?.id ?? '?';
+    if (slot.scrollHeight > slot.clientHeight + 1) over.push(`${id}:h`);
+    slot.querySelectorAll<HTMLElement>('.spec-ing, .spec-tl').forEach((col) => {
+      if (col.scrollWidth > col.clientWidth + 1) over.push(`${id}:col-w`);
+    });
   });
   book.querySelectorAll<HTMLElement>('.sheet').forEach((sheet, k) => {
     if (sheet.scrollHeight > sheet.clientHeight + 1) over.push(`sheet-${k + 1}`);

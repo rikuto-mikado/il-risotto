@@ -296,7 +296,6 @@ function regionalIndexPage(lang: Lang, list: Recipe[]): string {
       <div>
         <p><strong>${isJa ? '判型・頁数：' : 'Format: '}</strong>A4 Portrait · 24 Pages (12 Duplex Sheets) · 80g Baseline</p>
         <p><strong>${isJa ? '組版・図版：' : 'Typesetting: '}</strong>EB Garamond · Mincho · 1px Monochrome SVG Line Art</p>
-        <p><strong>${isJa ? 'ライセンス：' : 'License: '}</strong>MIT License</p>
       </div>
     </div>
     ${folio(lang, 24)}
